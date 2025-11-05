@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" class="h-100">
+<head>
+    <title>NY Times Explorer - Discover Today's Stories</title>
+    <meta name="description" content="Explore the latest and most popular stories from The New York Times. Search and discover trending news articles.">
+    <div th:replace="fragments :: header"/>
+</head>
+<body class="d-flex flex-column h-100">
+    <div th:replace="fragments :: navigation"/>
+
+    <main class="flex-shrink-0">
+        <div th:replace="fragments :: hero-section"/>
+
+        <div th:replace="fragments :: search-form"/>
+
+        <div th:replace="fragments :: articles-grid(articleList=${articleList})"/>
+    </main>
+
+    <div th:replace="fragments :: footer"/>
+    <div th:replace="fragments :: scripts"/>
+</body>
+</html>

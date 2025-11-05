@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <div th:fragment="header">
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+              integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+        <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+                integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+        <style>
+            .hero-section {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+                padding: 4rem 0;
+            }
+            .search-container {
+                background: rgba(255, 255, 255, 0.1);
+                backdrop-filter: blur(10px);
+                border-radius: 15px;
+                padding: 2rem;
+                box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+                border: 1px solid rgba(255, 255, 255, 0.18);
+            }
+            .article-card {
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+                border: none;
+                border-radius: 15px;
+                overflow: hidden;
+                height: 100%;
+            }
+            .article-card:hover {
+                transform: translateY(-10px);
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            }
+            .article-image {
+                height: 200px;
+                object-fit: cover;
+                width: 100%;
+            }
+            .article-title {
+                font-size: 1.1rem;
+                font-weight: 600;
+                line-height: 1.3;
+                margin-bottom: 0.75rem;
+            }
+            .article-summary {
+                font-size: 0.9rem;
+                color: #6c757d;
+                line-height: 1.4;
+            }
+            .navbar-brand {
+                font-weight: 700;
+                font-size: 1.5rem;
+            }
+            .btn-search {
+                background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+                border: none;
+                border-radius: 25px;
+                padding: 12px 30px;
+                font-weight: 600;
+                transition: all 0.3s ease;
+            }
+            .btn-search:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 10px 20px rgba(238, 90, 36, 0.3);
+                background: linear-gradient(45deg, #ee5a24, #ff6b6b);
+            }
+            .loading-spinner {
+                display: none;
+            }
+        </style>
+    </div>
+</head>
+<body>
+<div th:fragment="navigation">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a th:href="@{/}" class="navbar-brand">
+                <i class="fas fa-newspaper me-2"></i>NY Times Explorer
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" th:href="@{/}">
+                            <i class="fas fa-home me-1"></i>Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#popular-stories">
+                            <i class="fas fa-fire me-1"></i>Popular Stories
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</div>
+
+<div th:fragment="hero-section">
+    <section class="hero-section text-center">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <h1 class="display-4 fw-bold mb-4">
+                        <i class="fas fa-newspaper me-3"></i>Discover NY Times Stories
+                    </h1>
+                    <p class="lead mb-4">
+                        Explore the latest news, trending articles, and most popular stories from The New York Times
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<div th:fragment="search-form">
+    <div class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="search-container">
+                    <h3 class="text-center mb-4 text-white">
+                        <i class="fas fa-search me-2"></i>Search Articles
+                    </h3>
+                    <form action="/search" method="post" class="search-form" id="searchForm">
+                        <div class="input-group input-group-lg">
+                            <span class="input-group-text bg-white border-0">
+                                <i class="fas fa-search text-muted"></i>
+                            </span>
+                            <input type="text" class="form-control border-0" id="searchText" name="searchText" 
+                                   placeholder="Enter keywords to search NY Times articles..." required>
+                            <button type="submit" class="btn btn-search text-white">
+                                <span class="search-text">Search</span>
+                                <span class="loading-spinner">
+                                    <i class="fas fa-spinner fa-spin"></i>
+                                </span>
+                            </button>
+                        </div>
+                        <div class="form-text text-white-50 mt-2 text-center">
+                            <small>Try searching for topics like "technology", "politics", or "climate"</small>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:fragment="article-card" th:with="article=${article}">
+    <div class="col-lg-4 col-md-6 mb-4">
+        <div class="card article-card h-100 shadow-sm">
+            <div th:if="${article.media != null and !article.media.isEmpty() 
+                         and article.media[0].mediaMetadata != null 
+                         and !article.media[0].mediaMetadata.isEmpty()}">
+                <img th:src="${article.media[0].mediaMetadata[2].url}" 
+                     class="article-image" th:alt="${article.title}">
+            </div>
+            <div th:unless="${article.media != null and !article.media.isEmpty() 
+                            and article.media[0].mediaMetadata != null 
+                            and !article.media[0].mediaMetadata.isEmpty()}">
+                <div class="article-image bg-light d-flex align-items-center justify-content-center">
+                    <i class="fas fa-newspaper fa-3x text-muted"></i>
+                </div>
+            </div>
+            <div class="card-body d-flex flex-column">
+                <h5 class="article-title" th:text="${article.title}">Article Title</h5>
+                <p class="article-summary flex-grow-1" th:text="${article.summary}">Article summary...</p>
+                <div class="mt-auto">
+                    <a th:href="${article.url}" 
+                       class="btn btn-outline-primary btn-sm rounded-pill" 
+                       target="_blank">
+                        <i class="fas fa-external-link-alt me-1"></i>Read Full Article
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:fragment="articles-grid" th:with="articleList=${articleList}">
+    <section id="popular-stories" class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold text-dark mb-3">
+                    <i class="fas fa-fire text-danger me-2"></i>Today's Most Popular Stories
+                </h2>
+                <p class="lead text-muted">Discover what's trending right now</p>
+            </div>
+
+            <div th:unless="${articleList.isEmpty()}">
+                <div class="row">
+                    <div th:each="article: ${articleList}" 
+                         th:replace="fragments :: article-card(article=${article})">
+                    </div>
+                </div>
+            </div>
+
+            <div th:if="${articleList.isEmpty()}" class="text-center py-5">
+                <i class="fas fa-newspaper fa-4x text-muted mb-3"></i>
+                <h4 class="text-muted">No articles available at the moment</h4>
+                <p class="text-muted">Please try again later or use the search function above</p>
+            </div>
+        </div>
+    </section>
+</div>
+
+<div th:fragment="footer">
+    <footer class="bg-dark text-white py-4 mt-auto">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5><i class="fas fa-newspaper me-2"></i>NY Times Explorer</h5>
+                    <p class="text-white-50">Powered by The New York Times API</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="text-white-50 mb-0">&copy; 2024 NY Times Explorer. All rights reserved.</p>
+                    <small class="text-white-50">
+                        Data provided by <a href="https://developer.nytimes.com/" class="text-white" target="_blank">
+                            The New York Times API
+                        </a>
+                    </small>
+                </div>
+            </div>
+        </div>
+    </footer>
+</div>
+
+<div th:fragment="scripts">
+    <script>
+        document.getElementById('searchForm').addEventListener('submit', function() {
+            const searchButton = this.querySelector('button[type="submit"]');
+            const searchText = searchButton.querySelector('.search-text');
+            const loadingSpinner = searchButton.querySelector('.loading-spinner');
+
+            searchText.style.display = 'none';
+            loadingSpinner.style.display = 'inline-block';
+            searchButton.disabled = true;
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</div>
+</body>
+</html>
